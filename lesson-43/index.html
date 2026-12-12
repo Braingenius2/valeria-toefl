@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07110f">
+<title>Valeria — Lesson 43: Final Taper — Exam-Eve Protocol</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07110f;--surface:#101d19;--raised:#152520;--line:#294039;--text:#f1f6f3;--muted:#a2b6ad;--green:#55d6a2;--amber:#f0c779;--blue:#83c9e8;--red:#ff8a80;--radius:.75rem;font-family:'Inter','Segoe UI',sans-serif}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);line-height:1.55}a{color:var(--green);text-decoration:none}button{font:inherit;cursor:pointer}
+.shell{display:grid;grid-template-columns:15rem minmax(0,1fr);min-height:100vh}
+.rail{position:sticky;top:0;height:100vh;padding:1.2rem .85rem;background:#0b1713;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:1rem}
+.brand{display:flex;align-items:center;gap:.7rem;padding:.15rem .3rem .8rem;border-bottom:1px solid var(--line)}
+.mark{display:grid;place-items:center;width:2.15rem;height:2.15rem;background:var(--amber);color:#20170a;border-radius:.45rem;font:700 .68rem 'Fira Code',monospace}
+.brand-title{font-size:.9rem;font-weight:700}.brand-sub{font:.62rem 'Fira Code',monospace;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.nav{display:grid;gap:.28rem}.nav button{display:flex;gap:.6rem;align-items:center;width:100%;padding:.6rem .6rem;border:1px solid transparent;border-radius:.5rem;background:transparent;color:var(--muted);text-align:left;font-size:.83rem}
+.nav button:hover{color:var(--text);background:rgba(255,255,255,.03)}.nav button.active{color:var(--amber);background:rgba(240,199,121,.1);border-color:rgba(240,199,121,.28)}
+.n{font:.68rem 'Fira Code',monospace;color:#789188}.rail-note{margin-top:auto;color:var(--muted);font-size:.74rem;line-height:1.5}.rail-note strong{display:block;color:var(--text);margin-bottom:.2rem}
+.main{min-width:0;width:min(100%,74rem);margin:0 auto;padding:1.1rem clamp(1rem,3vw,2.2rem) 2rem}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap;padding-bottom:.8rem;margin-bottom:1.2rem;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--amber);font:.68rem 'Fira Code',monospace;letter-spacing:.08em;text-transform:uppercase}h1{font-size:clamp(1.15rem,2.4vw,1.55rem);margin:.15rem 0}.sub{color:var(--muted);font-size:.84rem;margin:0}
+.top-right{display:flex;align-items:center;gap:.6rem}.chip{font:.7rem 'Fira Code',monospace;color:var(--muted);white-space:nowrap}.back{color:var(--muted);font:.72rem 'Fira Code',monospace}
+.slide{display:none}.slide.active{display:block}.heading{margin-bottom:.9rem}.heading h2{font-size:clamp(1.3rem,2.8vw,1.8rem);margin:.15rem 0 .3rem}.heading p{margin:0;color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1rem;margin-bottom:.85rem}.card h3{font-size:.95rem;color:var(--amber);margin:0 0 .55rem}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem}.callout{padding:.75rem .9rem;border-left:3px solid var(--green);background:rgba(85,214,162,.07);border-radius:0 .6rem .6rem 0}.callout p:last-child{margin:0}
+.btn{display:inline-flex;align-items:center;gap:.35rem;min-height:2.3rem;padding:.45rem .7rem;border:1px solid var(--line);border-radius:.45rem;background:var(--raised);color:var(--text);font-size:.82rem}.btn:hover{border-color:var(--green)}.btn.primary{background:var(--green);border-color:var(--green);color:#072116;font-weight:650}
+.timer{display:inline-block;min-width:4.4rem;text-align:center;padding:.32rem .55rem;border:1px solid var(--line);border-radius:.4rem;color:var(--amber);background:#050a08;font:600 .95rem 'Fira Code',monospace}
+textarea{width:100%;padding:.7rem;background:#0b1713;border:1px solid var(--line);border-radius:.5rem;color:var(--text);font:inherit;line-height:1.6;resize:vertical}
+.meta{font:.72rem 'Fira Code',monospace;color:var(--muted)}.muted{color:var(--muted)}
+.reveal-box{border:1px solid var(--line);border-radius:.5rem;margin:.4rem 0;background:#0b1713;overflow:hidden}
+.reveal-header{display:flex;justify-content:space-between;gap:.8rem;padding:.55rem .65rem;cursor:pointer;font-size:.88rem}
+.reveal-content{display:none;padding:.1rem .65rem .55rem;color:var(--green);font-weight:600}.reveal-box.open .reveal-content{display:block}
+.reveal-explanation{display:none;padding:0 .65rem .6rem;color:var(--muted);font-size:.8rem}.reveal-box.open .reveal-explanation{display:block}
+.audio-row{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;padding:.5rem 0;border-bottom:1px solid #1b2b26}.audio-row:last-child{border:0}.audio-row audio{height:2.2rem;flex:1 1 14rem}
+.shadow-text{padding:.8rem;background:#0b1713;border:1px solid var(--line);border-radius:.5rem;font-size:.98rem;line-height:1.7}
+.shadow-word{padding:0 .08rem;border-radius:.15rem}.shadow-word.active{background:rgba(240,199,121,.35);color:#fff}
+.clip{border:1px solid var(--line);border-radius:.5rem;padding:.55rem .65rem;margin:.45rem 0;background:#0b1713}
+.clip .clip-btn{min-width:9rem}.clip .clip-btn[disabled]{opacity:.65;cursor:default}
+.clip-body{margin-top:.55rem}.clip-body[hidden]{display:none}
+.convo{border:1px solid var(--line);border-radius:.5rem;padding:.55rem .65rem;margin:.45rem 0;background:#0b1713}
+.scoreline{display:grid;grid-template-columns:minmax(0,1fr) 8rem;gap:.6rem;align-items:center;padding:.4rem 0;border-bottom:1px solid #1b2b26;font-size:.85rem}
+.scoreline select{width:100%;padding:.3rem;background:#050a08;color:var(--text);border:1px solid var(--line);border-radius:.35rem}
+.footer{display:flex;justify-content:space-between;gap:.6rem;margin-top:1.2rem;padding-top:.8rem;border-top:1px solid var(--line)}
+.tag{display:inline-block;padding:.15rem .5rem;border:1px solid var(--line);border-radius:99px;font:.65rem 'Fira Code',monospace;color:var(--muted)}
+.ctw-blank{display:inline-flex;gap:.1em;margin:0 .08em;vertical-align:baseline}
+.ctw-dash{display:inline-block;width:.52em;border-bottom:2px solid var(--muted);vertical-align:baseline}
+@media(max-width:760px){.shell{display:block}.rail{position:sticky;top:0;z-index:8;width:100%;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:.55rem .7rem}.brand{padding:0 .1rem .4rem}.brand-sub,.rail-note{display:none}.nav{display:flex;overflow-x:auto}.nav button{flex:0 0 auto;width:auto;padding:.4rem .5rem;font-size:.74rem}.n{display:none}.main{padding-top:.8rem}.grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;scroll-behavior:auto!important}}
+
+.cue-table{width:100%;border-collapse:collapse;margin:.5rem 0;font-size:.88rem}
+.cue-table th,.cue-table td{border:1px solid var(--line);padding:.45rem .55rem;text-align:left;vertical-align:top}
+.cue-table th{background:#0b1713;color:var(--amber)}
+.checklist{list-style:none;padding:0;margin:.4rem 0}
+.checklist li{padding:.3rem 0 .3rem 1.4rem;position:relative}
+.checklist li:before{content:"□";position:absolute;left:0;color:var(--amber)}
+.opt input{margin-top:.35rem}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="rail" aria-label="Lesson navigation">
+    <div class="brand"><span class="mark">L43</span><div><div class="brand-title">Valeria's TOEFL</div><div class="brand-sub">Final taper · exam week</div></div></div>
+    <nav class="nav" aria-label="Slides"><button type="button" onclick="switchSlide(0)"><span class="n">01</span> Start</button><button type="button" onclick="switchSlide(1)"><span class="n">02</span> Logistics</button><button type="button" onclick="switchSlide(2)"><span class="n">03</span> R+L Cues</button><button type="button" onclick="switchSlide(3)"><span class="n">04</span> W+S Cues</button><button type="button" onclick="switchSlide(4)"><span class="n">05</span> Warm-up</button><button type="button" onclick="switchSlide(5)"><span class="n">06</span> Interview</button><button type="button" onclick="switchSlide(6)"><span class="n">07</span> If/Then</button><button type="button" onclick="switchSlide(7)"><span class="n">08</span> Taper</button></nav>
+    <div class="rail-note"><strong>Final taper</strong>No new material. Cue sheet, logistics, one light warm-up, confidence. Answer the next question.</div>
+  </aside>
+  <main class="main">
+    <header class="top">
+      <div><div class="eyebrow">TOEFL iBT · Lesson 43</div><h1>Final Taper — Exam-Eve Protocol</h1><p class="sub">Cue sheet · logistics · one light warm-up · confidence · sleep</p></div>
+      <div class="top-right"><span class="chip" id="slideChip">1 / 8</span><a class="back" href="https://braingenius2.github.io/valeria-toefl">← Portal</a><span class="tag">final taper · 12 Dec 2026</span></div>
+    </header>
+    
+<section class="slide active" id="slide-0" aria-labelledby="start">
+  <div class="heading"><div class="eyebrow">Final taper · exam week</div><h2 id="start">The last lesson: protect the score you have.</h2>
+  <p>No new material today. We review the protocol, do one light warm-up, and protect your energy for the exam.</p></div>
+  <div class="grid">
+    <article class="card"><h3>Today's job</h3><ul class="list">
+      <li>Walk through the exam-day cue sheet.</li>
+      <li>Confirm the logistics: date, time, place, ID, equipment.</li>
+      <li>One light warm-up: a CtW set, one announcement, four interview answers.</li>
+      <li>Leave calm, with a clear plan for the next 24 hours.</li>
+    </ul></article>
+    <article class="card"><h3>What we are <em>not</em> doing</h3><ul class="list">
+      <li>No new grammar or vocabulary.</li>
+      <li>No full mock and no full section.</li>
+      <li>No second writing sprint.</li>
+      <li>No late-night cramming and no score prediction.</li>
+    </ul></article>
+  </div>
+  <div class="callout" style="margin-top:.85rem"><p><strong>One rule for exam day:</strong> answer the next question. That is the whole job.</p></div>
+</section>
+
+<section class="slide" id="slide-1" aria-labelledby="logistics">
+  <div class="heading"><div class="eyebrow">01 · Logistics</div><h2 id="logistics">Remove every avoidable problem.</h2>
+  <p>Confirm this today, not on the morning of the test.</p></div>
+  <div class="grid">
+    <article class="card"><h3>Before you leave</h3><ul class="checklist">
+      <li>Exact date, time and location confirmed.</li>
+      <li>ID / passport and confirmation ready.</li>
+      <li>Arrive about 30 minutes early.</li>
+      <li>Phone, watch and notes stored away.</li>
+      <li>Water and a simple snack; normal clothes.</li>
+      <li>7–9 hours of sleep, not a late review.</li>
+    </ul></article>
+    <article class="card"><h3>At the test / at home</h3><ul class="checklist">
+      <li>Test centre: follow the locker and ID instructions; use the scratch paper.</li>
+      <li>At home: test microphone, camera, internet and power; close other apps.</li>
+      <li>Keep your ID visible if required.</li>
+      <li>Use the headphones/mic check; do not troubleshoot alone.</li>
+      <li>One section at a time; no post-mortem between sections.</li>
+    </ul></article>
+  </div>
+  <div class="callout" style="margin-top:.85rem"><p><strong>If something goes wrong:</strong> raise your hand (test centre) or use the chat (home). Do not restart, reinstall or leave the room without asking.</p></div>
+</section>
+
+<section class="slide" id="slide-2" aria-labelledby="rl">
+  <div class="heading"><div class="eyebrow">02 · Cue sheet — Reading + Listening</div><h2 id="rl">The two receptive sections.</h2>
+  <p>Average pace: about 36 seconds per Reading item. Listening gives you one play.</p></div>
+  <div class="grid">
+    <article class="card"><h3>Reading — 30 min · 50 items · 2 modules</h3>
+      <table class="cue-table"><tr><th>Task</th><th>What wins the point</th></tr>
+      <tr><td>Complete the Words<br><span class="meta">10 blanks per paragraph</span></td><td>First sentence is intact. One dash = one missing letter. Type the ending; exact spelling. Read the whole sentence before typing. About 70 seconds per paragraph.</td></tr>
+      <tr><td>Read in Daily Life<br><span class="meta">2–3 questions per text</span></td><td>Time, place, action, condition. Find the line; do not over-interpret.</td></tr>
+      <tr><td>Academic Passage<br><span class="meta">about 5 questions</span></td><td>Main claim first, then the evidence line. Vocabulary in context = the sentence's meaning, not the dictionary's first meaning.</td></tr></table>
+      <p class="meta">Module 1 is the router. Do not try to infer the route; just answer. Never leave a blank.</p>
+    </article>
+    <article class="card"><h3>Listening — 29 min · 47 items</h3>
+      <table class="cue-table"><tr><th>Task</th><th>What wins the point</th></tr>
+      <tr><td>Choose a Response</td><td>The direct reply, not a true statement.</td></tr>
+      <tr><td>Conversation</td><td>Who wants what, and what happens next.</td></tr>
+      <tr><td>Announcement</td><td>Time, place, action, condition.</td></tr>
+      <tr><td>Academic Talk</td><td>Main claim + the evidence or example that supports it.</td></tr></table>
+      <p class="meta">One play. Notes allowed. If you miss a detail, answer from the question and move on. No replay.</p>
+    </article>
+  </div>
+</section>
+
+<section class="slide" id="slide-3" aria-labelledby="ws">
+  <div class="heading"><div class="eyebrow">03 · Cue sheet — Writing + Speaking</div><h2 id="ws">The two productive sections.</h2>
+  <p>Complete and clear beats clever and incomplete.</p></div>
+  <div class="grid">
+    <article class="card"><h3>Writing — 23 min · 12 items</h3>
+      <table class="cue-table"><tr><th>Part</th><th>Timing and rule</th></tr>
+      <tr><td>Build a Sentence<br><span class="meta">10 items · 1 point each</span></td><td>About 6 minutes. Word order first; then check the verb and punctuation.</td></tr>
+      <tr><td>Write an Email<br><span class="meta">1 task · 5 points</span></td><td>7 minutes. Answer all three bullets. 100–120 words is our internal band, not an ETS rule. Polite, direct, no invented facts.</td></tr>
+      <tr><td>Academic Discussion<br><span class="meta">1 task · 5 points</span></td><td>10 minutes. Aim for 120–130 words (internal target). Position → reason → example → classmate → concession. One clean paragraph.</td></tr></table>
+      <p class="meta">No second sprint. If time remains, proofread for spelling and a complete final sentence.</p>
+    </article>
+    <article class="card"><h3>Speaking — 8 min · 11 items</h3>
+      <table class="cue-table"><tr><th>Part</th><th>What wins the point</th></tr>
+      <tr><td>Listen &amp; Repeat<br><span class="meta">7 sentences</span></td><td>One play. Repeat immediately. Keep the sentence span, function words and stress.</td></tr>
+      <tr><td>Take an Interview<br><span class="meta">4 questions · 45 s each</span></td><td>No prep, no notes. Idea → Reason → Tie-in. About 110 words. One repair is enough.</td></tr></table>
+      <p class="meta">Scored on Fluency, Intelligibility, Language Use, Organization. Keep moving; silence is the only real mistake.</p>
+    </article>
+  </div>
+</section>
+
+<section class="slide" id="slide-4" aria-labelledby="warm">
+  <div class="heading"><div class="eyebrow">04 · Light warm-up</div><h2 id="warm">One CtW set. One announcement. Then stop.</h2>
+  <p>This is a warm-up, not a test. If it feels easy, that is the point.</p></div>
+  <article class="card"><h3>Complete the Words — 10 blanks</h3>
+    <p class="meta">Official format: 70–100 words · 10 blanks · first sentence intact · one dash per missing letter · exact spelling.</p>
+    <p>On the morning of the test, keep your routine simple. Eat a normal brea<span class="ctw-blank" aria-label="5 missing letters"><span class="ctw-dash"></span><span class="ctw-dash"></span><span class="ctw-dash"></span><span class="ctw-dash"></span><span class="ctw-dash"></span></span>, check yo<span class="ctw-blank" aria-label="2 missing letters"><span class="ctw-dash"></span><span class="ctw-dash"></span></span> identification, a<span class="ctw-blank" aria-label="2 missing letters"><span class="ctw-dash"></span><span class="ctw-dash"></span></span> arrive ea<span class="ctw-blank" aria-label="3 missing letters"><span class="ctw-dash"></span><span class="ctw-dash"></span><span class="ctw-dash"></span></span> enough t<span class="ctw-blank" aria-label="1 missing letters"><span class="ctw-dash"></span></span> sit do<span class="ctw-blank" aria-label="2 missing letters"><span class="ctw-dash"></span><span class="ctw-dash"></span></span> without rus<span class="ctw-blank" aria-label="4 missing letters"><span class="ctw-dash"></span><span class="ctw-dash"></span><span class="ctw-dash"></span><span class="ctw-dash"></span></span>. During t<span class="ctw-blank" aria-label="2 missing letters"><span class="ctw-dash"></span><span class="ctw-dash"></span></span> reading sec<span class="ctw-blank" aria-label="4 missing letters"><span class="ctw-dash"></span><span class="ctw-dash"></span><span class="ctw-dash"></span><span class="ctw-dash"></span></span>, answer ev<span class="ctw-blank" aria-label="3 missing letters"><span class="ctw-dash"></span><span class="ctw-dash"></span><span class="ctw-dash"></span></span> item and leave nothing blank. If one question takes too long, mark your best answer and move on. Between sections, take one slow breath and reset. Your job is to answer the next question, not to be perfect.</p>
+    <div class="reveal-box"><div class="reveal-header"><span>Check</span><span>👁️</span></div><div class="reveal-content">breakfast, your, and, early, to, down, rushing, the, section, every</div></div>
+  </article>
+  <article class="card"><h3>Announcement — one play only</h3>
+    <div class="clip"><button class="btn clip-btn" onclick="playOnce(this)" data-src="audio/announcement.mp3" data-reveal="rv-ann">▶ Play announcement</button><span class="meta">one play · no replay</span>
+      <div class="clip-body" id="rv-ann" hidden><div class="mcq" data-answer="0" data-why="The announcement says to have your identification ready."><p class="qtext" style="margin:.2rem 0 .35rem"><strong>1.</strong> What must candidates have ready before entering?</p><label class="opt" style="display:flex;gap:.45rem;align-items:flex-start;padding:.22rem .3rem"><input type="radio" name="annq1" value="0"><span><strong>A.</strong> identification</span></label><label class="opt" style="display:flex;gap:.45rem;align-items:flex-start;padding:.22rem .3rem"><input type="radio" name="annq1" value="1"><span><strong>B.</strong> a phone</span></label><label class="opt" style="display:flex;gap:.45rem;align-items:flex-start;padding:.22rem .3rem"><input type="radio" name="annq1" value="2"><span><strong>C.</strong> a dictionary</span></label></div><div class="mcq" data-answer="0" data-why="Phones and watches must be stored in the locker."><p class="qtext" style="margin:.2rem 0 .35rem"><strong>2.</strong> Where must phones and watches be stored?</p><label class="opt" style="display:flex;gap:.45rem;align-items:flex-start;padding:.22rem .3rem"><input type="radio" name="annq2" value="0"><span><strong>A.</strong> in the locker</span></label><label class="opt" style="display:flex;gap:.45rem;align-items:flex-start;padding:.22rem .3rem"><input type="radio" name="annq2" value="1"><span><strong>B.</strong> at the desk</span></label><label class="opt" style="display:flex;gap:.45rem;align-items:flex-start;padding:.22rem .3rem"><input type="radio" name="annq2" value="2"><span><strong>C.</strong> with the administrator</span></label></div><div class="mcq" data-answer="0" data-why="The announcement says to raise your hand and wait for the administrator."><p class="qtext" style="margin:.2rem 0 .35rem"><strong>3.</strong> What should candidates do if they have a computer problem?</p><label class="opt" style="display:flex;gap:.45rem;align-items:flex-start;padding:.22rem .3rem"><input type="radio" name="annq3" value="0"><span><strong>A.</strong> raise their hand</span></label><label class="opt" style="display:flex;gap:.45rem;align-items:flex-start;padding:.22rem .3rem"><input type="radio" name="annq3" value="1"><span><strong>B.</strong> restart the computer</span></label><label class="opt" style="display:flex;gap:.45rem;align-items:flex-start;padding:.22rem .3rem"><input type="radio" name="annq3" value="2"><span><strong>C.</strong> leave the room</span></label></div><div class="reveal-box"><div class="reveal-header"><span>Check</span><span>👁️</span></div><div class="reveal-content">1 A · 2 A · 3 A</div><div class="reveal-explanation">All three answers come from the test-centre instructions: ID, locker, raise your hand.</div></div></div>
+    </div>
+  </article>
+</section>
+
+<section class="slide" id="slide-5" aria-labelledby="interview">
+  <div class="heading"><div class="eyebrow">05 · Confidence interview</div><h2 id="interview">Four questions. One take each.</h2>
+  <p>No prep, no notes. 45 seconds each. Idea → Reason → Tie-in. Target ~110 words.</p></div>
+  <div class="card"><div style="margin:.2rem 0 .5rem"><span class="timer" id="intTimerA">00:45</span> <button class="btn" id="btn-intTimerA" onclick="startTimer('intTimerA',45)">Start 45 s</button> <button class="btn" onclick="resetTimer('intTimerA',45)">Reset</button></div>
+    <div class="clip"><button class="btn clip-btn" onclick="playOnce(this)" data-src="audio/intA1.mp3" data-reveal="rv-intA1">▶ Question 1</button><span class="meta">45 s · no prep · no notes</span><div class="clip-body" id="rv-intA1" hidden><p class="muted">Answer now: Idea → Reason → Tie-in. Target ~110 words.</p></div></div><div class="clip"><button class="btn clip-btn" onclick="playOnce(this)" data-src="audio/intA2.mp3" data-reveal="rv-intA2">▶ Question 2</button><span class="meta">45 s · no prep · no notes</span><div class="clip-body" id="rv-intA2" hidden><p class="muted">Answer now: Idea → Reason → Tie-in. Target ~110 words.</p></div></div><div class="clip"><button class="btn clip-btn" onclick="playOnce(this)" data-src="audio/intA3.mp3" data-reveal="rv-intA3">▶ Question 3</button><span class="meta">45 s · no prep · no notes</span><div class="clip-body" id="rv-intA3" hidden><p class="muted">Answer now: Idea → Reason → Tie-in. Target ~110 words.</p></div></div><div class="clip"><button class="btn clip-btn" onclick="playOnce(this)" data-src="audio/intA4.mp3" data-reveal="rv-intA4">▶ Question 4</button><span class="meta">45 s · no prep · no notes</span><div class="clip-body" id="rv-intA4" hidden><p class="muted">Answer now: Idea → Reason → Tie-in. Target ~110 words.</p></div></div>
+  </div>
+  <details class="card"><summary style="cursor:pointer;color:var(--amber);font-weight:600">Self-check — your view, not a score</summary>
+    <div class="scoreline"><span>Fluency</span><select><option>Not recorded</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+    <div class="scoreline"><span>Intelligibility</span><select><option>Not recorded</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+    <div class="scoreline"><span>Language Use</span><select><option>Not recorded</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+    <div class="scoreline"><span>Organization</span><select><option>Not recorded</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+    <p class="meta" style="margin-top:.5rem">Write one thing that worked and one thing to keep doing. Do not turn this into a new target.</p>
+  </details>
+</section>
+
+<section class="slide" id="slide-6" aria-labelledby="ifthen">
+  <div class="heading"><div class="eyebrow">06 · If / then</div><h2 id="ifthen">When the moment goes wrong.</h2>
+  <p>You do not need a perfect test. You need a next move.</p></div>
+  <div class="grid">
+    <article class="card"><h3>If you blank in Speaking</h3><p>Breathe once. Restate the idea in simpler words. Give a reason. Tie it back to the question. One repair is enough; keep going.</p></article>
+    <article class="card"><h3>If time is short in Reading</h3><p>Answer the next item. Never leave a blank. Mark the item, choose your best answer, and move on.</p></article>
+    <article class="card"><h3>If you miss the audio</h3><p>Use the question and the context. Choose the answer that fits the situation. Do not replay; the next item is already coming.</p></article>
+    <article class="card"><h3>If tech fails</h3><p>Raise your hand at the test centre, or use the chat at home. Do not troubleshoot alone, restart, or leave the room.</p></article>
+  </div>
+  <div class="callout" style="margin-top:.85rem"><p><strong>Between sections:</strong> one slow breath, relax your shoulders, look away from the screen for a second, then start the next section. No post-mortem.</p></div>
+</section>
+
+<section class="slide" id="slide-7" aria-labelledby="taper">
+  <div class="heading"><div class="eyebrow">07 · Taper</div><h2 id="taper">Tonight and tomorrow.</h2>
+  <p>No new material. Protect your sleep, your confidence and your logistics.</p></div>
+  <div class="grid">
+    <article class="card"><h3>Do this</h3><ul class="checklist">
+      <li>Print the exam-day cue sheet and put it with your ID.</li>
+      <li>10-minute review: one cue per section, not a full mock.</li>
+      <li>One short listen-once clip, then stop.</li>
+      <li>Sleep 7–9 hours.</li>
+      <li>Pack ID, confirmation, water and a snack.</li>
+    </ul></article>
+    <article class="card"><h3>Do not do this</h3><ul class="list">
+      <li>No new grammar or vocabulary.</li>
+      <li>No full mock and no full section.</li>
+      <li>No second writing sprint.</li>
+      <li>No late-night score comparison.</li>
+      <li>No changing your routine on exam morning.</li>
+    </ul></article>
+  </div>
+  <p style="margin-top:.85rem"><a class="btn primary" href="exam-cue-sheet.html">Open the printable cue sheet</a></p>
+  <div class="callout" style="margin-top:.85rem"><p><strong>You have done the work.</strong> The exam is one morning. Answer the next question. That is enough.</p></div>
+</section>
+    <div class="footer"><button class="btn" id="prev">← Previous</button><button class="btn primary" id="next">Next →</button></div>
+  </main>
+</div>
+<script>
+const TOTAL = 8; let current = 0;
+function switchSlide(n){current=Math.max(0,Math.min(n,TOTAL-1));
+  document.querySelectorAll('.slide').forEach((s,i)=>s.classList.toggle('active',i===current));
+  document.querySelectorAll('.nav button').forEach((b,i)=>b.classList.toggle('active',i===current));
+  document.getElementById('slideChip').textContent=(current+1)+' / '+TOTAL;
+  document.getElementById('prev').disabled=current===0;
+  document.getElementById('next').textContent=current===TOTAL-1?'Finish':'Next →';
+  window.scrollTo(0,0);}
+document.querySelectorAll('.nav button').forEach((b,i)=>b.addEventListener('click',()=>switchSlide(i)));
+document.getElementById('prev').addEventListener('click',()=>switchSlide(current-1));
+document.getElementById('next').addEventListener('click',()=>switchSlide(current+1));
+document.querySelectorAll('.reveal-header').forEach(h=>h.addEventListener('click',()=>h.parentElement.classList.toggle('open')));
+const timers={},timerElapsed={};
+function fmt(n){return String(Math.max(0,Math.floor(n/60))).padStart(2,'0')+':'+String(Math.max(0,n%60)).padStart(2,'0');}
+function refreshTimedWpm(id){document.querySelectorAll('textarea[data-timer="'+id+'"]').forEach(t=>{const wpm=document.getElementById(t.dataset.wpm||'');if(!wpm)return;const words=t.value.trim()?t.value.trim().split(/\s+/).length:0;const elapsed=timerElapsed[id]||0;wpm.textContent=elapsed>=10&&words?Math.round(words*60/elapsed)+' wpm':'';});}
+function startTimer(id,sec){const el=document.getElementById(id);const btn=document.getElementById('btn-'+id);
+  if(timers[id]&&timers[id].h){clearInterval(timers[id].h);timers[id].h=null;timerElapsed[id]=sec-timers[id].left;btn.textContent='Start';refreshTimedWpm(id);return;}
+  if(!timers[id]&&(timerElapsed[id]||0)>=sec)return;
+  let left=(timers[id]&&timers[id].left>0)?timers[id].left:sec;
+  const h=setInterval(()=>{left--;el.textContent=fmt(left);timers[id].left=left;timerElapsed[id]=sec-left;refreshTimedWpm(id);if(left<=0){clearInterval(h);timers[id]=null;timerElapsed[id]=sec;el.textContent='TIME!';btn.textContent='Time expired';document.querySelectorAll('textarea[data-timer="'+id+'"]').forEach(t=>t.readOnly=true);const status=document.querySelector('[data-status-for="'+id+'"]');if(status)status.textContent='Time is up. Stop typing, then submit this first draft for review.';refreshTimedWpm(id);if(id==='writeTimer'){document.querySelectorAll('textarea[data-timer="emailTimer"],textarea[data-timer="adTimer"]').forEach(t=>t.readOnly=true);const es=document.getElementById('emailStatus');if(es)es.textContent='Section time is up. Email and AD drafts are locked.';}}},1000);
+  timers[id]={h,left,total:sec};btn.textContent='Pause';}
+function resetTimer(id,sec){if(timers[id]){clearInterval(timers[id].h);timers[id]=null;}timerElapsed[id]=0;document.getElementById(id).textContent=fmt(sec);const btn=document.getElementById('btn-'+id);if(btn){btn.textContent='Start';btn.disabled=false;}document.querySelectorAll('textarea[data-timer="'+id+'"]').forEach(t=>t.readOnly=false);if(id==='writeTimer'){document.querySelectorAll('textarea[data-timer="emailTimer"],textarea[data-timer="adTimer"]').forEach(t=>t.readOnly=false);const es=document.getElementById('emailStatus');if(es)es.textContent='Start 7:00 when you begin the email; it locks automatically at 07:00.';}refreshTimedWpm(id);}
+document.querySelectorAll('textarea[data-count]').forEach(t=>{const out=document.getElementById(t.dataset.count);const wpm=document.getElementById(t.dataset.wpm||'');let started=null;
+  const update=()=>{const words=t.value.trim()?t.value.trim().split(/\s+/).length:0;if(out)out.textContent=words+' words';if(wpm){if(t.dataset.timer){const elapsed=timerElapsed[t.dataset.timer]||0;wpm.textContent=elapsed>=10&&words?Math.round(words*60/elapsed)+' wpm':'';}else{if(!started)started=Date.now();const mins=(Date.now()-started)/60000;wpm.textContent=mins>0.2?Math.round(words/mins)+' wpm':'';}}};
+  t.addEventListener('input',update);});
+function playAudio(id){const a=document.getElementById(id);if(a){a.currentTime=0;a.play().catch(()=>{});}}
+function playOnce(btn){if(btn.disabled)return;const src=btn.dataset.src;const reveal=btn.dataset.reveal;btn.disabled=true;btn.textContent='Playing…';
+  const a=new Audio(src);a.onended=()=>{btn.textContent='Played (one play only)';if(reveal){const el=document.getElementById(reveal);if(el)el.hidden=false;}};
+  a.onerror=()=>{btn.textContent='Audio unavailable';};a.play().catch(()=>{btn.textContent='Audio unavailable';});}
+function playConvo(btn){if(btn.disabled)return;const lines=btn.dataset.lines.split(',');const reveal=btn.dataset.reveal;btn.disabled=true;btn.textContent='Playing…';
+  let i=0;const next=()=>{if(i>=lines.length){btn.textContent='Played (one play only)';if(reveal){const el=document.getElementById(reveal);if(el)el.hidden=false;}return;}
+    const a=new Audio('audio/'+lines[i]+'.mp3');a.onended=()=>{i++;setTimeout(next,300);};a.onerror=()=>{i++;setTimeout(next,300);};a.play().catch(()=>{i++;setTimeout(next,300);});};next();}
+function startTest(btn){const ta=document.querySelector('textarea[data-count]');if(ta){ta.readOnly=false;ta.focus();}const t=document.getElementById('writeTimer');if(t){const b=document.getElementById('btn-writeTimer');if(b&&!b.textContent.includes('Pause'))b.click();}
+  const form=document.getElementById('adForm');if(form)form.hidden=false;btn.textContent='Test started';btn.disabled=true;}
+function startEmailTask(btn){if(btn.disabled)return;const ta=document.querySelector('textarea[data-timer="writeTimer"]');if(ta){ta.readOnly=false;ta.focus();}const submit=document.getElementById('submitEmail');if(submit)submit.disabled=false;const status=document.getElementById('emailTestStatus');if(status)status.textContent='7-minute response running. Stop when the timer ends.';startTimer('writeTimer',420);btn.disabled=true;btn.textContent='Test in progress';}
+function lockEmailDraft(){const ta=document.querySelector('textarea[data-timer="emailTimer"]');if(!ta)return;const state=timers['emailTimer'];if(state&&state.h){clearInterval(state.h);state.h=null;timerElapsed['emailTimer']=state.total-state.left;refreshTimedWpm('emailTimer');}ta.readOnly=true;const btn=document.getElementById('btn-emailTimer');if(btn){btn.disabled=true;btn.textContent='Email locked';}const status=document.getElementById('emailStatus');if(status)status.textContent='Email draft locked. Move to the Academic Discussion.';}
+function submitAd(btn){lockEmailDraft();document.querySelectorAll('textarea[data-count]').forEach(t=>{if(t.dataset.timer){const id=t.dataset.timer;const state=timers[id];if(state&&state.h){clearInterval(state.h);state.h=null;timerElapsed[id]=state.total-state.left;refreshTimedWpm(id);}t.readOnly=true;const timerBtn=document.getElementById('btn-'+id);if(timerBtn){timerBtn.disabled=true;timerBtn.textContent='Submitted';}const status=document.querySelector('[data-status-for="'+id+'"]');if(status)status.textContent='Submitted. The timed draft is locked; any proofread now is diagnostic only.';}});const out=document.getElementById('adReview');if(out)out.hidden=false;btn.textContent='Submitted';btn.disabled=true;}
+let pacer=null;
+function startPacer(audioId,textId,btnId,wpm){const btn=document.getElementById(btnId);if(pacer){clearInterval(pacer.h);pacer=null;document.querySelectorAll('.shadow-word.active').forEach(w=>w.classList.remove('active'));btn.textContent='Start pacer';return;}
+  const host=document.getElementById(textId);const words=host.textContent.trim().split(/\s+/);host.innerHTML=words.map((w,i)=>'<span class="shadow-word" id="sw'+audioId+'-'+i+'">'+w+'</span>').join(' ');
+  const a=document.getElementById(audioId);a.play().catch(()=>{});let i=0;const step=60000/wpm;
+  pacer={h:setInterval(()=>{if(i>0)document.getElementById('sw'+audioId+'-'+(i-1))?.classList.remove('active');if(i<words.length){document.getElementById('sw'+audioId+'-'+i)?.classList.add('active');i++;}else{clearInterval(pacer.h);pacer=null;btn.textContent='Start pacer';}},step)};
+  btn.textContent='Stop pacer';}
+switchSlide(0);
+</script>
+</body>
+</html>
